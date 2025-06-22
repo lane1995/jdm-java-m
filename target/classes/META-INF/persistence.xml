@@ -1,0 +1,20 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+  <persistence-unit name="jDiskMarkPU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+    <properties>
+      <!-- Embedded Derby (auto-create DB if missing) -->
+      <property name="jakarta.persistence.jdbc.url"      value="jdbc:derby:derbyDB;create=true"/>
+      <property name="jakarta.persistence.jdbc.driver"   value="org.apache.derby.jdbc.EmbeddedDriver"/>
+
+      <!-- EclipseLink logging and DDL generation -->
+      <property name="eclipselink.logging.level"         value="FINE"/>
+      <property name="eclipselink.ddl-generation"        value="create-or-extend-tables"/>
+    </properties>
+  </persistence-unit>
+
+</persistence>
